@@ -1,0 +1,36 @@
+name: Retail
+on:
+  workflow_dispatch:
+  push:
+    paths: ['prepare.py','analyse.py','.github/workflows/retail.yml']
+permissions:
+  contents: write
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - id: data
+        uses: actions/cache@v4
+        with:
+          path: |
+            clean.pkl
+            quality.json
+          key: retail-${{ hashFiles('prepare.py') }}
+      - if: steps.data.outputs.cache-hit != 'true'
+        run: python prepare.py
+      - run: |
+          git add quality.json
+          if test -f analyse.py; then python analyse.py; git add results.json; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "Actualiser les agrégats UCI et les contrôles"
+          git push
