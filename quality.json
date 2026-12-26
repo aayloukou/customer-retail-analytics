@@ -1,0 +1,15 @@
+{
+  "source": "https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip",
+  "sha256": "572e36277c2390fbfde10664750731e0a86f55e33470d91919085f0408e67bfb",
+  "raw": 1067371,
+  "missing_id": 243007,
+  "duplicates": 34335,
+  "unique": 1033036,
+  "kept": 1021128,
+  "excluded": 11908,
+  "sales": 1003214,
+  "credits": 17914,
+  "anonymous": 226965,
+  "first": "2009-12-01 07:45:00",
+  "last": "2011-12-09 12:50:00"
+}
