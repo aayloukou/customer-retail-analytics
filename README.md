@@ -1,21 +1,30 @@
 # Customer & Retail Analytics
 
-**Étude en préparation · Python**
+[Rapport interactif](https://aayloukou.github.io/customer-retail-analytics/) · [Notebook de lecture](analysis.ipynb) · [Contrôles](quality.json)
 
-Quels clients reviennent après un premier achat et quels produits achètent-ils ensemble ?
+Sur 39 516 factures de vente, les ventes nettes de marchandises atteignent 18,93 M£. Les 10 % d’acheteurs identifiés les plus importants représentent 63,9 % des ventes brutes identifiées. Les résultats décrivent un vendeur britannique de cadeaux de décembre 2009 à décembre 2011.
 
-Source prévue — UCI Online Retail II
+## Décisions à tester
 
-## Population et qualité des données
+- Réactivation de 1 123 acheteurs ayant déjà passé au moins trois commandes et n’ayant plus acheté depuis au moins 90 jours. Mesurer le réachat à 30 jours contre un groupe témoin aléatoire.
+- Tester la mise en avant de produits complémentaires. Suivre la valeur nette du panier et les avoirs.
+- Pour le revenu à 90 jours, préférer sur cette fenêtre l’extrapolation simple (413,35 £ d’erreur absolue moyenne) à la forêt aléatoire (458,35 £). Ne pas assimiler le revenu à une marge ou à une valeur vie complète.
 
-Séparer les ventes, annulations et retours. Conserver les ventes anonymes dans le chiffre d’affaires et les exclure du suivi individuel.
+## Reproduction
 
-## Méthode
+Dans un environnement virtuel Python 3.12 depuis la racine du dépôt :
 
-Comparer les cohortes à ancienneté égale. Calculer récence, fréquence et montant puis tester la stabilité du clustering. Mesurer les associations par support, confiance et lift.
+    python -m pip install -r requirements.txt
+    python prepare.py
+    python analyse.py
+    python render.py
 
-## Validation
+Le dernier script peut aussi fonctionner seul avec la bibliothèque standard et les deux fichiers JSON. Ne charger que le fichier clean.pkl issu de votre propre exécution. Le workflow vérifie les calculs et conserve les agrégats. Comparer l’empreinte de l’archive à quality.json et revoir les interprétations avant de changer de source ou de période.
 
-Comparer la valeur client prévue au revenu net observé sur une période réservée. Sans marge, présenter une estimation de revenu et non de bénéfice.
+Les deux feuilles sont dédoublonnées sur les huit champs disponibles. Les ventes et les avoirs sont séparés. Les analyses par client excluent les identifiants absents. RFM utilise le temps écoulé, la fréquence et les achats bruts. La segmentation descriptive au 10 décembre est indépendante du test prédictif de septembre. Les cohortes excluent le mois final incomplet. Les associations sont calculées sur les paniers binaires puis évaluées sur une période ultérieure.
 
-Le rapport HTML présentera les effectifs, les résultats vérifiés, les limites et les recommandations métier.
+## Attribution
+
+Chen, D. (2012). [Online Retail II](https://doi.org/10.24432/C5CG6D). UCI Machine Learning Repository. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Données adaptées, filtrées et agrégées par le projet. Aucun identifiant individuel dans les résultats publiés.
+
+Axel Loukou
