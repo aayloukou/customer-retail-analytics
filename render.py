@@ -74,3 +74,6 @@ s=f"""<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport"
 <script>document.querySelectorAll('.chart button').forEach(b=>['click','focus','mouseenter'].forEach(e=>b.addEventListener(e,()=>document.getElementById('detail').textContent=b.title)));document.getElementById('days').onchange=e=>document.getElementById('count').textContent=e.target.value</script></html>"""
 Path('docs').mkdir(exist_ok=True)
 Path('docs/index.html').write_text(s,encoding='utf-8')
+
+from comparison import publish
+publish()

@@ -1,5 +1,13 @@
 # Customer & Retail Analytics
 
+[Comparateur interactif](https://aayloukou.github.io/customer-retail-analytics/#comparison) · [English summary](https://aayloukou.github.io/customer-retail-analytics/en.html) · [Calculs exécutés](analysis.ipynb)
+
+### Ventes nettes à mois comparable
+
+Janvier à novembre uniquement. Décembre 2011 est incomplet. Les avoirs sont déduits des ventes de marchandises. Comparer les volumes de commandes et le panier moyen avant d’attribuer une hausse à la fidélisation.
+
+Lancer `python3 render.py` depuis la racine pour régénérer les deux pages à partir des résultats enregistrés. Le module `comparison.py` contrôle les agrégats et calcule les écarts avant publication. Le bouton Imprimer / PDF utilise le navigateur.
+
 [Rapport interactif](https://aayloukou.github.io/customer-retail-analytics/) · [Notebook de lecture](analysis.ipynb) · [Contrôles](quality.json)
 
 Sur 39 516 factures de vente, les ventes nettes de marchandises atteignent 18,93 M£. Les 10 % d’acheteurs identifiés les plus importants représentent 63,9 % des ventes brutes identifiées. Les résultats décrivent un vendeur britannique de cadeaux de décembre 2009 à décembre 2011.
